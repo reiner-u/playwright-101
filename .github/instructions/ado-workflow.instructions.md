@@ -1,5 +1,5 @@
 ---
-description: "Required workflow for Azure DevOps work item tracking, Git branching, pull requests, branch cleanup, and QA test coverage in the OnSIS project."
+description: "Required workflow for Azure DevOps work item tracking, Git branching, pull requests, branch cleanup, and QA test coverage in the DTS QA Sandbox project."
 applyTo: "**"
 maturity: stable
 ---
@@ -8,8 +8,8 @@ maturity: stable
 
 ## ADO Organization and Project
 
-* Organization: `MngEnvMCAP675646`
-* Project: `OnSIS`
+- Organization: `csc-ddsb`
+- Project: `DTS QA Sandbox`
 
 All work items, boards, and test plans live in this project.
 
@@ -24,11 +24,11 @@ Epic
       └── Bug
 ```
 
-* Every commit must trace back to a User Story or Bug.
-* Every User Story or Bug must belong to a Feature.
-* Every Feature must belong to an Epic.
-* Create the parent items first if they do not exist before creating child items.
-* Every work item (Epic, Feature, User Story, Bug) must include the tag `Agentic AI`.
+- Every commit must trace back to a User Story or Bug.
+- Every User Story or Bug must belong to a Feature.
+- Every Feature must belong to an Epic.
+- Create the parent items first if they do not exist before creating child items.
+- Every work item (Epic, Feature, User Story, Bug) must include the tag `Agentic AI`.
 
 ## Branching Strategy
 
@@ -47,10 +47,10 @@ feature/1235-fix-notification-bug
 
 Rules:
 
-* One branch per User Story or Bug.
-* Use lowercase and hyphens for the description portion.
-* Keep the description concise (three to five words).
-* Branch from `main` unless otherwise specified.
+- One branch per User Story or Bug.
+- Use lowercase and hyphens for the description portion.
+- Keep the description concise (three to five words).
+- Branch from `main` unless otherwise specified.
 
 ## Commit Messages
 
@@ -124,29 +124,29 @@ Test Plan
 
 Rules:
 
-* Every Test Case must belong to a Test Suite.
-* Every Test Suite must belong to a Test Plan.
-* Prefer **static** test suites over query-based or requirement-based suites for now.
-* Create the parent Test Plan and Test Suite first if they do not exist before creating Test Cases.
-* Test Plans, Test Suites, and Test Cases must include the tag `Agentic AI` (consistent with other work items).
+- Every Test Case must belong to a Test Suite.
+- Every Test Suite must belong to a Test Plan.
+- Prefer **static** test suites over query-based or requirement-based suites for now.
+- Create the parent Test Plan and Test Suite first if they do not exist before creating Test Cases.
+- Test Plans, Test Suites, and Test Cases must include the tag `Agentic AI` (consistent with other work items).
 
 ### Test Coverage Requirements
 
 Every User Story must be covered by Test Cases that exercise its acceptance criteria:
 
-* A User Story must be covered by **at least as many Test Cases as it has acceptance criteria** (one Test Case per AC at minimum).
-* Each Test Case should map clearly to one acceptance criterion. Reference the AC identifier (for example, `AC-1`) in the Test Case title or steps so traceability is obvious.
-* Additional Test Cases beyond the AC count are allowed and encouraged for edge cases, negative paths, and regression coverage.
-* A User Story is **not considered ready for closure** until its Test Cases exist, are linked, and are part of the active Test Plan.
+- A User Story must be covered by **at least as many Test Cases as it has acceptance criteria** (one Test Case per AC at minimum).
+- Each Test Case should map clearly to one acceptance criterion. Reference the AC identifier (for example, `AC-1`) in the Test Case title or steps so traceability is obvious.
+- Additional Test Cases beyond the AC count are allowed and encouraged for edge cases, negative paths, and regression coverage.
+- A User Story is **not considered ready for closure** until its Test Cases exist, are linked, and are part of the active Test Plan.
 
 ### Tests Link Requirement
 
 Every Test Case that verifies a User Story must use the Azure DevOps **`Tests`** link type to establish traceability:
 
-* Link direction: Test Case → `Tests` → User Story.
-* The reverse link (`Tested By`) is created automatically on the User Story.
-* Do **not** use generic `Related` links in place of the `Tests` link; the `Tests` relationship is what enables ADO test coverage reports and traceability matrices.
-* Verify the link appears under the User Story's **Related Work** section as `Tested By` before considering the Test Case complete.
+- Link direction: Test Case → `Tests` → User Story.
+- The reverse link (`Tested By`) is created automatically on the User Story.
+- Do **not** use generic `Related` links in place of the `Tests` link; the `Tests` relationship is what enables ADO test coverage reports and traceability matrices.
+- Verify the link appears under the User Story's **Related Work** section as `Tested By` before considering the Test Case complete.
 
 ### QA Workflow Summary
 
@@ -160,16 +160,16 @@ Every Test Case that verifies a User Story must use the Azure DevOps **`Tests`**
 
 ## Quick Reference
 
-| Step | Command or Action |
-|------|-------------------|
-| Create branch | `git checkout -b feature/{id}-description` |
-| Commit with link | `git commit -m "feat: description AB#{id}"` |
-| Push branch | `git push -u origin feature/{id}-description` |
-| Create PR | Target `main`, reference `AB#{id}` |
-| After merge: sync | `git checkout main && git pull origin main` |
-| After merge: delete remote | `git push origin --delete feature/{id}-description` |
-| After merge: delete local | `git branch -d feature/{id}-description` |
-| Test coverage minimum | One Test Case per acceptance criterion on the User Story |
-| Test artifact hierarchy | Test Plan -> Test Suite (static) -> Test Case |
+| Step                         | Command or Action                                                 |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Create branch                | `git checkout -b feature/{id}-description`                        |
+| Commit with link             | `git commit -m "feat: description AB#{id}"`                       |
+| Push branch                  | `git push -u origin feature/{id}-description`                     |
+| Create PR                    | Target `main`, reference `AB#{id}`                                |
+| After merge: sync            | `git checkout main && git pull origin main`                       |
+| After merge: delete remote   | `git push origin --delete feature/{id}-description`               |
+| After merge: delete local    | `git branch -d feature/{id}-description`                          |
+| Test coverage minimum        | One Test Case per acceptance criterion on the User Story          |
+| Test artifact hierarchy      | Test Plan -> Test Suite (static) -> Test Case                     |
 | Test Case to User Story link | Use the `Tests` link type (creates `Tested By` on the User Story) |
-| Test artifact tag | Apply `Agentic AI` to every Test Plan, Test Suite, and Test Case |
+| Test artifact tag            | Apply `Agentic AI` to every Test Plan, Test Suite, and Test Case  |

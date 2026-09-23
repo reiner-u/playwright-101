@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "description": "Playwright tests for the Playwright 101 workshop",
   "scripts": {
-    "test": "playwright test",
-    "test:functional": "playwright test --config=playwright.config.ts",
-    "test:accessibility": "playwright test --config=playwright.accessibility.config.ts",
+    "test": "playwright test --headed",
+    "test:functional": "playwright test --config=playwright.config.ts --headed",
+    "test:accessibility": "playwright test --config=playwright.accessibility.config.ts --headed",
     "test:headed": "playwright test --headed",
-    "test:ui": "playwright test --ui",
+    "test:ui": "playwright test --ui --headed",
     "codegen": "playwright codegen https://www.ontario.ca/search?query=driver+licence",
     "report": "playwright show-report"
   },

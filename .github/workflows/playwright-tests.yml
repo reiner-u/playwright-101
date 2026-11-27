@@ -34,6 +34,11 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm ci
+      # packages.microsoft.com returned 403 on the runner and broke `apt-get update`.
+      # Playwright's system dependencies come from the Ubuntu mirrors, so the Microsoft repo is not needed.
+      - name: Remove unused Microsoft apt source
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft*
+        working-directory: .
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
       - name: Run ${{ matrix.suite }} tests

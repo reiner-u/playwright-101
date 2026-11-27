@@ -278,3 +278,25 @@ Finding record, in the form Lab 5 asks for:
 | To reproduce | Open the results page at desktop width and run axe with the four WCAG tags, or run `npm run test:accessibility -- --grep "populated search results"` and read the `axe-results` attachment for the exact targets and `failureSummary` |
 
 **Running order:** per Lab 5, the accessibility outputs are nested inside the functional output folders (`test-results/accessibility`, `playwright-report/accessibility`). A later functional run (`npx playwright test` or `npm test`) can clear earlier accessibility results, so run the functional suite first and the accessibility suite after it, and open the accessibility report straight away with `npx playwright show-report playwright-report/accessibility`.
+
+
+## 7. Lab 4 / CI: headed vs headless
+
+**Problem.** Upstream commit `c46b7d2` made the tests headed (`headless: false` in `playwright.config.ts` and `--headed` in the npm scripts). A headed browser needs a display. GitHub-hosted and Azure DevOps Linux runners have none, so every test fails at browser launch with "Looks like you launched a headed browser without having a XServer running."
+
+**Fix (applied).**
+
+| File | Before | After |
+|---|---|---|
+| `playwright.config.ts` | `headless: false` (two places) | `const headless = !!process.env.CI;` then `headless` (two places) |
+| `package.json` | `... --headed` on `test`, `test:functional`, `test:accessibility`, `test:ui` | flag removed (`test:headed` still has `--headed`) |
+
+Both pipelines already set `CI: 'true'`, so CI runs headless and your laptop still opens a visible browser. The `--headed` flag had to go because it overrides the config. A local `npm run test:functional` stays headed because `CI` is unset.
+
+Checked in a minimal test project (not the real Ontario.ca suite): `CI=true` with no display passes; the old setup (`--headed` plus `CI=true`) fails with the XServer error.
+
+**What to expect on a Lab 4 run.**
+
+- Functional: the two `@failure-demo` tests fail on purpose, so the job is red by design. Everything else should pass with the selector fixes above.
+- Accessibility: the real `svg-img-alt` finding (section 6.2) makes the job red. Report it, do not suppress it (Lab 5).
+- Azure DevOps only: `.azuredevops/pipelines/playwright-tests.yml` passes `expectedTestCount: '9'` for the functional suite, and `publish-test-plan-results.ps1` requires exactly that many test points. `ontario-search.spec.ts` now has 11 tests (two were added during Lab 3). Either the Test Plan suite (3203) needs 11 test cases and the value needs updating, or the publish step will fail even when tests pass.
